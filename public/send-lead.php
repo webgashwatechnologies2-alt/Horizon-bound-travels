@@ -1,10 +1,4 @@
 <?php
-/**
- * PHP Mailer script for Horizon Bound Travels leads.
- * Uses PHPMailer to send emails to query@horizonboundtravels.com and sales@horizonboundtravels.com.
- */
-
-// Allow CORS only for specific trusted origins
 $allowedOrigins = [
     'https://horizonboundtravels.com',
     'https://www.horizonboundtravels.com',
@@ -16,7 +10,6 @@ $httpOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (in_array($httpOrigin, $allowedOrigins)) {
     header("Access-Control-Allow-Origin: " . $httpOrigin);
 } else {
-    // Default fallback to main domain
     header("Access-Control-Allow-Origin: https://horizonboundtravels.com");
 }
 
@@ -24,7 +17,6 @@ header("Access-Control-Allow-Methods: POST");
 header("Access-Control-Allow-Headers: Content-Type");
 header("Content-Type: application/json; charset=UTF-8");
 
-// Exit early on preflight options requests
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
 }
@@ -35,7 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Read raw JSON body
 $inputRaw = file_get_contents("php://input");
 $input = json_decode($inputRaw, true);
 
@@ -45,11 +36,9 @@ if (!$input) {
     exit;
 }
 
-// Locate PHPMailer relative to root (public folder is at root/public, PHPMailer is at root/PHPMailer)
 $phpMailerAutoload = dirname(__DIR__) . '/PHPMailer/PHPMailerAutoload.php';
 
 if (!file_exists($phpMailerAutoload)) {
-    // If not found in parent directory, try current folder (just in case)
     $phpMailerAutoload = __DIR__ . '/PHPMailer/PHPMailerAutoload.php';
 }
 
@@ -60,8 +49,6 @@ if (!file_exists($phpMailerAutoload)) {
 }
 
 require_once $phpMailerAutoload;
-
-// Load SMTP password configuration securely from git-ignored file
 $mailConfig = __DIR__ . '/mail-config.php';
 if (!file_exists($mailConfig)) {
     http_response_code(500);
@@ -72,19 +59,29 @@ require_once $mailConfig;
 
 $mail = new PHPMailer;
 
-// Enable SMTP configuration for Hostinger (required to send authenticated emails)
 $mail->isSMTP();
-$mail->Host = 'smtp.hostinger.com';                  // Hostinger SMTP host
+$mail->Host = 'smtp.hostinger.com';                  
 $mail->SMTPAuth = true;
-$mail->Username = 'query@horizonboundtravels.com';       // Your Hostinger email
-$mail->Password = SMTP_PASSWORD;                     // Loaded from mail-config.php
-$mail->SMTPSecure = 'ssl';                           // Hostinger secure protocol
-$mail->Port = 465;                                   // Hostinger SSL port
+$mail->Username = 'query@horizonboundtravels.com';      
+$mail->Password = SMTP_PASSWORD;                     
+$mail->SMTPSecure = 'ssl';                          
+$mail->Port = 465;                                 
 
-// Set From and Recipient emails
-$mail->setFrom('query@horizonboundtravels.com', 'Horizon Bound Travels Website');
-$mail->addAddress('query@horizonboundtravels.com');
-$mail->addAddress('sales@horizonboundtravels.com');
+// Keep existing recipients for regular forms.
+// The Sell Leads page sends only to the query inbox.
+$recipientEmail = 'query@horizonboundtravels.com';
+$mail->setFrom($recipientEmail, 'Horizon Bound Travels Website');
+$mail->addAddress($recipientEmail);
+
+if (($input['form_type'] ?? '') !== 'Sell a Lead') {
+    $mail->addAddress('sales@horizonboundtravels.com');
+}
+
+$replyToEmail = $input['seller_email'] ?? $input['email'] ?? $input['user_email'] ?? '';
+$replyToName = $input['seller_name'] ?? $input['name'] ?? $input['fullName'] ?? 'Website Lead';
+if (filter_var($replyToEmail, FILTER_VALIDATE_EMAIL)) {
+    $mail->addReplyTo($replyToEmail, $replyToName);
+}
 
 $mail->isHTML(true);
 

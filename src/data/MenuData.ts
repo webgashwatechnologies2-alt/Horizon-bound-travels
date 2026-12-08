@@ -161,6 +161,12 @@ const menu_data: MenuItem[] = [
         link: "/contact",
         has_dropdown: false,
     },
+    {
+        id: 8,
+        title: "Sell Leads",
+        link: "/sell-leads",
+        has_dropdown: false,
+    },
 ];
 
 export default menu_data;

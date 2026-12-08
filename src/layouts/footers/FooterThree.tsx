@@ -112,6 +112,9 @@ const FooterThree = () => {
                                  <li>
                                     <Link href="/contact">Contact Us</Link>
                                  </li>
+                                 <li>
+                                    <Link href="/sell-leads">Sell Leads</Link>
+                                 </li>
                               </ul>
                            </div>
                         </div>
