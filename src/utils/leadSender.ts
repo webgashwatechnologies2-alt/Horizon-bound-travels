@@ -16,10 +16,6 @@ export interface LeadData {
   [key: string]: string | number | boolean | null | undefined;
 }
 
-/**
- * Utility function to send lead information.
- * Uses the configured preferred email delivery service.
- */
 export const sendLead = async (data: LeadData): Promise<boolean> => {
   const service = EMAIL_CONFIG.PREFERRED_SERVICE;
 
@@ -70,14 +66,10 @@ export const sendLead = async (data: LeadData): Promise<boolean> => {
       if (keysToSend.length === 0) {
         throw new Error("No Web3Forms access keys are configured in src/config/emailConfig.ts");
       }
-
-      // Exclude base64 raw data from JSON API text email to keep it clean
       const payloadData = { ...data };
       if (payloadData.cv_file_data) {
         delete payloadData.cv_file_data;
       }
-
-      // Send to all configured keys in parallel
       const sendPromises = keysToSend.map(async (key) => {
         const payload = {
           access_key: key,
@@ -85,7 +77,6 @@ export const sendLead = async (data: LeadData): Promise<boolean> => {
           from_name: "Horizon Bound Travels Website",
           ...payloadData,
         };
-
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
@@ -124,7 +115,6 @@ export const sendLead = async (data: LeadData): Promise<boolean> => {
         throw new Error("EmailJS is not fully configured in src/config/emailConfig.ts");
       }
 
-      // Construct a formatted message from all fields
       const messageBody = Object.entries(data)
         .filter(([key]) => key !== "form_type")
         .map(([key, val]) => `${key.replace(/([A-Z])/g, ' $1').toUpperCase()}: ${val}`)

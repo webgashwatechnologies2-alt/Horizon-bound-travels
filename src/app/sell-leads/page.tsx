@@ -1,5 +1,5 @@
 import Wrapper from "@/layouts/Wrapper";
-import SellLeads from "@/components/sell-leads";
+import LeadDesk from "@/components/lead-desk";
 
 export const metadata = {
   title: "Sell Travel Leads | Horizon Bound Travels",
@@ -9,7 +9,7 @@ export const metadata = {
 const page = () => {
   return (
     <Wrapper>
-      <SellLeads />
+      <LeadDesk />
     </Wrapper>
   );
 };

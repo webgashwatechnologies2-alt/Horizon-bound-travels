@@ -6,7 +6,7 @@ import BreadCrumb from "@/components/common/BreadCrumb";
 import FooterThree from "@/layouts/footers/FooterThree";
 import HeaderThree from "@/layouts/headers/HeaderThree";
 import { sendLead } from "@/utils/leadSender";
-import styles from "./SellLeads.module.css";
+import styles from "./Leaddesk.module.css";
 
 const initialForm = {
   seller_name: "",
@@ -16,13 +16,14 @@ const initialForm = {
   lead_phone: "",
   lead_email: "",
   lead_destination: "",
+  lead_address: "",
   travel_date: "",
   travelers: "",
   lead_budget: "",
   trip_requirements: "",
 };
 
-const SellLeads = () => {
+const Leaddesk = () => {
   const [form, setForm] = useState(initialForm);
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -65,7 +66,7 @@ const SellLeads = () => {
     <>
       <HeaderThree />
       <main>
-        <BreadCrumb title="Sell Your Travel Leads" sub_title="Sell Leads" />
+        <BreadCrumb title="Grow Your Travel Business With Verified Leads" sub_title="Connecting Travel Agents With Genuine Travel Enquiries." />
         <section className={styles.section}>
           <div className="container">
             <div className="row justify-content-center">
@@ -140,7 +141,7 @@ const SellLeads = () => {
                         <label className={styles.label}>Destination *</label>
                         <select className={styles.input} name="lead_destination" value={form.lead_destination} onChange={handleChange} required>
                           <option value="">Select destination</option>
-                          <option>Himachal Pradesh</option>
+                          <option>Himachal</option>
                           <option>Spiti</option>
                           <option>Leh</option>
                           <option>Kashmir</option>
@@ -148,14 +149,11 @@ const SellLeads = () => {
                           <option>Rajasthan</option>
                           <option>Kerala</option>
                           <option>Goa</option>
-                          <option>Dubai</option>
-                          <option>Europe</option>
-                          <option>Maldives</option>
-                          <option>Thailand</option>
-                          <option>Malaysia</option>
-                          <option>Singapore</option>
-                          <option>Other</option>
                         </select>
+                      </div>
+                      <div className="col-md-4">
+                        <label className={styles.label}>Destination address / pickup area *</label>
+                        <input className={styles.input} name="lead_address" value={form.lead_address} onChange={handleChange} placeholder="Hotel, village, city or pickup location" required />
                       </div>
                       <div className="col-md-4">
                         <label className={styles.label}>Expected travel date</label>
@@ -203,4 +201,4 @@ const SellLeads = () => {
   );
 };
 
-export default SellLeads;
+export default Leaddesk;

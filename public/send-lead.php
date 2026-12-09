@@ -68,7 +68,7 @@ $mail->SMTPSecure = 'ssl';
 $mail->Port = 465;                                 
 
 // Keep existing recipients for regular forms.
-// The Sell Leads page sends only to the query inbox.
+// The Lead Desk page sends only to the query inbox.
 $recipientEmail = 'query@horizonboundtravels.com';
 $mail->setFrom($recipientEmail, 'Horizon Bound Travels Website');
 $mail->addAddress($recipientEmail);

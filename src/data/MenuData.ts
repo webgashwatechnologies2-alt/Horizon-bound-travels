@@ -163,8 +163,8 @@ const menu_data: MenuItem[] = [
     },
     {
         id: 8,
-        title: "Sell Leads",
-        link: "/sell-leads",
+        title: "Lead Desk",
+        link: "/lead-desk",
         has_dropdown: false,
     },
 ];
