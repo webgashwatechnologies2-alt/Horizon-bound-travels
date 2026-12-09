@@ -45,10 +45,10 @@ const HeaderThree = () => {
                      <div className="col-lg-4 col-7">
                         <div className="tg-menu-right-action d-flex align-items-center justify-content-end">
                            <div className="tg-header-contact-info d-flex align-items-center">
-                              <span className="tg-header-contact-icon mr-5 d-none d-xxl-block">
+                              <span className="tg-header-contact-icon mr-5 d-none d-xl-block">
                                  <PhoneIcon />
                               </span>
-                              <div className="tg-header-contact-number d-none d-xxl-block">
+                              <div className="tg-header-contact-number d-none d-xl-block">
                                  <span>Call Us:</span>
                                  <Link href="tel:+918988736000">+91 89887-36000</Link>
                               </div>
